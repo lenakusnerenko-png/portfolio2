@@ -1,19 +1,440 @@
 <!doctype html>
 <html lang="uk">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>AFROKOSICHKI — Авторське плетіння у Броварах</title>
-    <meta name="description" content="Професійне плетіння та авторські комплекти кіс у Броварах. Портфоліо робіт AFROKOSICHKI." />
-    <meta name="theme-color" content="#241B19" />
-    <meta property="og:type" content="website" />
-    <meta property="og:locale" content="uk_UA" />
-    <meta property="og:title" content="AFROKOSICHKI — Авторське плетіння" />
-    <meta property="og:description" content="Професійне плетіння та авторські комплекти кіс у Броварах." />
-    <meta property="og:image" content="https://images.pexels.com/photos/13767165/pexels-photo-13767165.jpeg?auto=compress&cs=tinysrgb&h=1400&w=1000" />
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1C1412">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="uk_UA">
+<meta property="og:title" content="AFROKOSICHKI — афрокоси у Броварах">
+<meta property="og:description" content="Авторські коси, брейди, дреди та готові комплекти. Запис у Instagram Direct.">
+<meta property="og:image" content="https://afrokosichki.online/images/hero.webp">
+<title>AFROKOSICHKI Бровари</title>
+<meta name="description" content="Афрокоси, брейди, дреди та авторські комплекти кіс у Броварах. Портфоліо майстрині @afrokosichki_brovaru. Запис у Direct.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Onest:wght@400;500;600&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap">
+<style>
+/* Layout: dark warm studio page; braid "strands" in kanekalon colours are the one recurring motif; photos carry the colour. */
+:root{
+  --ink:#1C1412;          /* page */
+  --ink-2:#271C19;        /* raised band */
+  --ivory:#F4EADF;        /* text */
+  --muted:#B5A394;        /* secondary text */
+  --milk:#E6CFB7;         /* brand light (from old site) */
+  --red:#E5333E;          /* kanekalon red accent */
+  --line:rgba(244,234,223,.13);
+  --s-pink:#F08BB8; --s-teal:#2F8F8C; --s-lilac:#B8A3EA; --s-orange:#F5A23A; --s-white:#F7F1EA;
+  --f-display:"Unbounded","Arial Black",system-ui,sans-serif;
+  --f-body:"Onest",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-accent:"Cormorant Garamond",Georgia,serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--ink);color:var(--ivory);font:400 16px/1.6 var(--f-body);margin:0;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--ink)}
+a{color:inherit}
+img{max-width:100%;display:block}
+:focus-visible{outline:2px solid var(--milk);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1200px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.eyebrow{font:600 12px/1.2 var(--f-body);letter-spacing:.18em;text-transform:uppercase;color:var(--milk)}
+h1,h2,h3{font-family:var(--f-display);font-weight:600;text-wrap:balance;margin:0;letter-spacing:-.01em}
+.it{font-family:var(--f-accent);font-style:italic;font-weight:600;letter-spacing:0}
+.arrow{width:16px;height:16px;flex:none;transition:transform .35s ease}
+.btn{display:inline-flex;align-items:center;gap:10px;border-radius:999px;padding:14px 22px;font:600 15px/1 var(--f-body);text-decoration:none;transition:background .3s,color .3s,border-color .3s,transform .3s}
+.btn:hover .arrow{transform:translate(2px,-2px)}
+.btn-primary{background:var(--red);color:#fff}
+.btn-primary:hover{background:#F04A54}
+.btn-ghost{border:1px solid var(--line);color:var(--ivory)}
+.btn-ghost:hover{border-color:var(--milk);color:var(--milk)}
+
+/* strands motif */
+.strands{display:flex;gap:5px;height:100%;align-items:stretch}
+.strands i{display:block;width:6px;border-radius:6px;background:var(--c)}
+.strand-rule{height:6px;display:flex;gap:0}
+.strand-rule i{flex:1;background:var(--c)}
+
+/* header */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(28,20,18,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:14px}
+.logo{font:800 15px/1 var(--f-display);letter-spacing:.06em;text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo .strands{height:20px;gap:3px}.logo .strands i{width:3px}
+.nav{display:flex;gap:26px;font-size:14px}
+.nav a{text-decoration:none;color:var(--muted);transition:color .2s}
+.nav a:hover{color:var(--ivory)}
+.top .btn{padding:11px 18px;font-size:14px}
+@media (max-width:860px){.nav{display:none}}
+
+/* hero */
+.hero{padding-block:56px 72px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px;align-items:center}
+.hero h1{font-size:clamp(34px,5.6vw,72px);line-height:1.02;font-weight:800;margin-top:22px}
+.hero h1 .it{display:block;font-size:1.18em;line-height:.95;color:var(--milk);margin-top:.08em}
+.hero .lead{max-width:30em;color:var(--muted);font-size:18px;margin:26px 0 0}
+.hero .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.facts{display:flex;flex-wrap:wrap;gap:28px 40px;margin-top:44px;padding-top:24px;border-top:1px solid var(--line)}
+.facts div{min-width:0}
+.facts b{display:block;font:600 22px/1.1 var(--f-display);font-variant-numeric:tabular-nums}
+.facts span{font-size:13px;color:var(--muted)}
+.hero-media{position:relative;display:grid;grid-template-columns:22px minmax(0,1fr);gap:16px;align-items:stretch}
+.hero-media .strands{padding-block:24px}
+.hero-photo{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:3/4;max-width:100%;background:var(--ink-2)}
+.hero-photo img{width:100%;height:100%;object-fit:cover}
+.hero-tag{position:absolute;left:14px;bottom:14px;right:14px;display:flex;justify-content:space-between;align-items:center;gap:12px;background:rgba(28,20,18,.78);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:14px;padding:12px 14px;font-size:13px}
+.hero-tag a{color:var(--milk);text-decoration:none;font-weight:600;white-space:nowrap}
+@media (max-width:860px){
+  .hero{padding-block:32px 56px}
+  .hero .wrap{grid-template-columns:1fr;gap:36px}
+  .hero-media{grid-template-columns:14px minmax(0,1fr);gap:10px}
+  .hero-media .strands{gap:3px}.hero-media .strands i{width:3px}
+}
+
+/* ribbon */
+.ribbon{border-block:1px solid var(--line);overflow:hidden;background:var(--ink-2)}
+.ribbon-track{display:flex;gap:40px;width:max-content;padding-block:18px;animation:slide 38s linear infinite;font:600 15px/1 var(--f-display);text-transform:uppercase;letter-spacing:.04em;white-space:nowrap}
+.ribbon-track span{display:flex;align-items:center;gap:40px}
+.ribbon-track span::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--red)}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* sections */
+section{scroll-margin-top:70px}
+.sec{padding-block:96px}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:20px 40px;margin-bottom:40px}
+.sec-head h2{font-size:clamp(28px,4vw,48px);line-height:1.05;margin-top:14px}
+.sec-head p{max-width:24em;color:var(--muted);margin:0}
+@media (max-width:640px){.sec{padding-block:68px}}
+
+/* portfolio */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.chip{appearance:none;border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:999px;padding:10px 16px;font:500 14px/1 var(--f-body);cursor:pointer;transition:all .25s}
+.chip:hover{color:var(--ivory);border-color:var(--muted)}
+.chip[aria-pressed="true"]{background:var(--ivory);color:var(--ink);border-color:var(--ivory)}
+.chip small{opacity:.6;margin-left:4px;font-variant-numeric:tabular-nums}
+.grid{columns:3;column-gap:16px}
+@media (max-width:900px){.grid{columns:2;column-gap:12px}}
+.tile{break-inside:avoid;margin:0 0 16px;position:relative;border-radius:18px;overflow:hidden;background:var(--ink-2);cursor:zoom-in;display:block;width:100%;padding:0;border:0;text-align:left;color:inherit}
+@media (max-width:900px){.tile{margin-bottom:12px;border-radius:14px}}
+.tile img{width:100%;height:auto;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.tile:hover img{transform:scale(1.04)}
+.tile figcaption{position:absolute;inset:auto 0 0 0;padding:48px 14px 13px;background:linear-gradient(to top,rgba(20,14,12,.88),transparent);font:600 14.5px/1.3 var(--f-body);display:flex;justify-content:space-between;align-items:flex-end;gap:8px}
+.pill{position:absolute;top:10px;left:10px;font:600 10.5px/1 var(--f-body);letter-spacing:.12em;text-transform:uppercase;background:rgba(28,20,18,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:var(--milk);padding:7px 10px;border-radius:999px}
+@media (max-width:520px){.tile figcaption{font-size:12.5px;padding:32px 10px 9px}.pill{top:8px;left:8px;padding:6px 8px;font-size:9.5px}}
+.chip-kits{border-color:rgba(229,51,62,.55);color:var(--ivory)}
+.chip-kits[aria-pressed="true"]{background:var(--red);border-color:var(--red);color:#fff}
+.kits-note{margin:-8px 0 24px;color:var(--muted);max-width:44em}
+.grid.kits{columns:auto;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.grid.kits .tile{margin:0;border-radius:14px;aspect-ratio:591/1280;max-width:100%}
+.grid.kits .tile img{width:100%;height:100%;object-fit:cover}
+.grid.kits .tile figcaption{flex-direction:column;align-items:flex-start;gap:2px;padding:36px 10px 10px;font-size:12.5px;line-height:1.25}
+.num{font:600 10.5px/1 var(--f-body);letter-spacing:.1em;color:var(--milk)}
+@media (max-width:1000px){.grid.kits{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:640px){.grid.kits{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.grid.kits .tile{border-radius:10px}.grid.kits .tile figcaption{font-size:11px;padding:28px 7px 7px}}
+.more{display:flex;justify-content:center;margin-top:32px}
+
+/* services */
+.services{background:var(--ink-2)}
+.svc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 56px;border-top:1px solid var(--line)}
+.svc-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 20px;padding-block:24px;border-bottom:1px solid var(--line);align-items:start}
+.svc-row h3{font-size:19px;font-weight:600;line-height:1.25}
+.svc-row p{grid-column:1;margin:0;color:var(--muted);font-size:15px}
+.svc-row a{grid-row:1/span 2;grid-column:2;align-self:center;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:all .25s;color:var(--ivory)}
+.svc-row a:hover{background:var(--red);border-color:var(--red)}
+@media (max-width:760px){.svc{grid-template-columns:1fr}}
+.weight{margin-top:44px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center;padding:26px 28px;border:1px solid var(--line);border-radius:20px}
+.weight b{font:800 clamp(30px,5vw,52px)/1 var(--f-display);font-variant-numeric:tabular-nums;white-space:nowrap}
+.weight b small{font-size:.45em;font-weight:600;color:var(--milk);margin-left:4px}
+.weight p{margin:0;color:var(--muted);max-width:34em}
+@media (max-width:560px){.weight{grid-template-columns:1fr;gap:12px;padding:22px}}
+
+/* about */
+.about .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:64px;align-items:center}
+.about-photo{border-radius:22px;overflow:hidden;aspect-ratio:4/5;max-width:100%;position:relative}
+.about-photo img{width:100%;height:100%;object-fit:cover}
+.about h2{font-size:clamp(28px,4vw,46px);line-height:1.08;margin-top:14px}
+.about .body{margin-top:24px;display:grid;gap:14px;color:var(--muted);max-width:36em}
+.about .body p{margin:0}
+.about blockquote{margin:30px 0 0;padding-left:20px;border-left:2px solid var(--red);font:600 italic clamp(22px,2.6vw,28px)/1.25 var(--f-accent);color:var(--milk);max-width:28em}
+.about .btn{margin-top:30px}
+@media (max-width:860px){.about .wrap{grid-template-columns:1fr;gap:36px}}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;counter-reset:s}
+.step{border:1px solid var(--line);border-radius:20px;padding:26px;display:grid;gap:10px;align-content:start}
+.step::before{counter-increment:s;content:counter(s);font:800 15px/1 var(--f-display);width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--ivory);color:var(--ink)}
+.step h3{font-size:18px;line-height:1.3;margin-top:8px}
+.step p{margin:0;color:var(--muted);font-size:15px}
+@media (max-width:760px){.steps{grid-template-columns:1fr}}
+
+/* final cta */
+.cta{position:relative;overflow:hidden;background:var(--red);color:#fff}
+.cta .wrap{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:28px;padding-block:80px}
+.cta h2{font-size:clamp(30px,5vw,60px);line-height:1.02;max-width:12em}
+.cta .eyebrow{color:rgba(255,255,255,.8)}
+.cta .btn{background:#fff;color:#1C1412;font-size:16px;padding:16px 26px}
+.cta .btn:hover{background:var(--ivory)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding-block:28px;font-size:14px;color:var(--muted)}
+footer a{text-decoration:none}footer a:hover{color:var(--ivory)}
+
+/* floating direct (mobile) */
+.fab{position:fixed;z-index:40;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));display:none;box-shadow:0 14px 30px -10px rgba(0,0,0,.6)}
+@media (max-width:860px){.fab{display:inline-flex}.top .btn{display:none}}
+
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:100;background:rgba(16,11,10,.96);display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:calc(12px + env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) calc(16px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px))}
+.lb-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--muted);font-size:14px;font-variant-numeric:tabular-nums}
+.lb-stage{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px;min-height:0}
+.lb-stage img{max-height:100%;max-width:100%;margin:auto;border-radius:14px;object-fit:contain;min-height:0;height:100%;width:auto}
+.lb-fig{height:100%;min-height:0;display:flex;align-items:center;justify-content:center;margin:0}
+.icon-btn{appearance:none;border:1px solid var(--line);background:transparent;color:var(--ivory);width:46px;height:46px;border-radius:50%;display:grid;place-items:center;cursor:pointer}
+.icon-btn:hover{border-color:var(--milk)}
+.lb-foot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding-top:14px}
+.lb-text{min-width:0;max-width:40em}.lb-foot strong{font:600 17px/1.3 var(--f-display)}.lb-foot p{margin:4px 0 0;color:var(--muted);font-size:14px}
+@media (max-width:640px){.lb-stage{grid-template-columns:minmax(0,1fr)}.lb-stage .icon-btn{display:none}}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="AFROKOSICHKI, на початок">
+      <span class="strands" aria-hidden="true"><i style="--c:var(--red)"></i><i style="--c:var(--s-white)"></i><i style="--c:var(--s-pink)"></i><i style="--c:var(--s-teal)"></i></span>
+      AFROKOSICHKI
+    </a>
+    <nav class="nav" aria-label="Розділи">
+      <a href="#works">Роботи</a>
+      <a href="#komplekty">Комплекти</a>
+      <a href="#services">Послуги</a>
+      <a href="#about">Про мене</a>
+    </nav>
+    <a class="btn btn-primary js-direct" href="https://ig.me/m/afrokosichki_brovaru" target="_blank" rel="noopener noreferrer">Написати в Direct
+      <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">Афрокоси · брейди · дреди — Бровари</p>
+        <h1>Твоя текстура. Твій характер. <span class="it">Твоє плетіння.</span></h1>
+        <p class="lead">Авторські комплекти кіс, брейди та дреди з канекалону й біоволосся. Легкі, акуратні й зручні в носінні — для дорослих і дітей.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://ig.me/m/afrokosichki_brovaru" target="_blank" rel="noopener noreferrer">Записатися в Direct
+            <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+          <a class="btn btn-ghost" href="#works">Дивитися роботи</a>
+        </div>
+        <div class="facts">
+          <div><b>160–300 г</b><span>вага авторського комплекту · <a href="#komplekty" style="color:var(--milk)">дивитися комплекти</a></span></div>
+          <div><b>Канекалон</b><span>і біоволосся</span></div>
+          <div><b>Дорослим і дітям</b><span>зачіски для всієї родини</span></div>
+        </div>
+      </div>
+      <div class="hero-media">
+        <span class="strands" aria-hidden="true">
+          <i style="--c:var(--red)"></i><i style="--c:var(--s-white)"></i><i style="--c:var(--s-pink)"></i>
+        </span>
+        <div class="hero-photo">
+          <img src="/images/hero.webp" alt="Клієнтка з брейдами натурального русявого відтінку та прикрасами в косах" width="960" height="1280" fetchpriority="high">
+          <div class="hero-tag"><span>Брейди медового відтінку</span><a href="#works">Усі роботи ↓</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="ribbon" aria-hidden="true">
+    <div class="ribbon-track">
+      <span>Авторські коси</span><span>Брейди</span><span>Боксерські коси</span><span>«Сфінкс»</span><span>Дреди</span><span>Точкове плетіння</span><span>Канекалон</span><span>Біоволосся</span><span>Дитяче плетіння</span>
+      <span>Авторські коси</span><span>Брейди</span><span>Боксерські коси</span><span>«Сфінкс»</span><span>Дреди</span><span>Точкове плетіння</span><span>Канекалон</span><span>Біоволосся</span><span>Дитяче плетіння</span>
+    </div>
+  </div>
+
+  <section class="sec" id="works">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><p class="eyebrow">Портфоліо</p><h2>Мої роботи</h2></div>
+        <p>Фактура, форма і колір у кожному плетінні. Натисніть на фото, щоб переглянути ближче.</p>
+      </div>
+      <div class="filters" role="group" aria-label="Фільтр робіт">
+        <button class="chip" type="button" data-f="all" aria-pressed="true">Усі роботи<small></small></button>
+        <button class="chip" type="button" data-f="kosy" aria-pressed="false">Коси й брейди<small></small></button>
+        <button class="chip" type="button" data-f="color" aria-pressed="false">Кольорові<small></small></button>
+        <button class="chip" type="button" data-f="dredy" aria-pressed="false">Дреди<small></small></button>
+        <button class="chip" type="button" data-f="kids" aria-pressed="false">Дитячі<small></small></button>
+        <button class="chip chip-kits" type="button" data-f="kits" aria-pressed="false">Комплекти<small></small></button>
+      </div>
+      <p class="kits-note" id="kitsNote" hidden>Мої авторські комплекти кіс і дредів вагою 160–300 г. Сподобався колір? Напишіть номер або назву в Direct — повторю чи підберу схожий під вас.</p>
+      <div class="grid" id="grid"></div>
+      <div class="more">
+        <a class="btn btn-ghost" href="https://www.instagram.com/afrokosichki_brovaru/" target="_blank" rel="noopener noreferrer">Більше робіт в Instagram
+          <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec services" id="services">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><p class="eyebrow">Що я плету</p><h2>Послуги</h2></div>
+        <p>Вартість залежить від довжини, кількості кіс і матеріалу. Напишіть у Direct — підкажу ціну під ваш образ.</p>
+      </div>
+      <div class="svc" id="svc"></div>
+      <div class="weight">
+        <b>160–300<small>г</small></b>
+        <p>Стільки важить мій авторський комплект. Я підбираю матеріал і щільність так, щоб коси виглядали об’ємно, але не тягнули голову і були зручними щодня.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec about" id="about">
+    <div class="wrap">
+      <div class="about-photo"><img src="/images/master.webp" alt="Брейдер-майстриня з яскравим рудим кучерявим волоссям" width="960" height="1280" loading="lazy"></div>
+      <div>
+        <p class="eyebrow">Про майстриню</p>
+        <h2>Плетіння, у якому є <span class="it" style="color:var(--milk)">ти</span></h2>
+        <div class="body">
+          <p>Я брейдер-майстриня і дуже люблю свою справу. Для мене плетіння — це не просто зачіска, а можливість підкреслити індивідуальність кожної дівчини.</p>
+          <p>Створюю авторські комплекти кіс різної довжини, кольорів і текстур, виконую точкове плетіння. Плету брейди, боксерські коси, «Сфінкс», різні види дредів, працюю з канекалоном і біоволоссям.</p>
+          <p>Слідкую, щоб зачіска була не лише красивою, а й легкою та комфортною, і допомагаю кожній клієнтці знайти образ, який їй до душі.</p>
+        </div>
+        <blockquote>Для мене важливо, щоб ти не просто отримала красиву зачіску, а почувалася в ній комфортно та впевнено.</blockquote>
+        <a class="btn btn-ghost" href="https://www.instagram.com/afrokosichki_brovaru/" target="_blank" rel="noopener noreferrer">Познайомитися ближче в Instagram
+          <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta" id="booking">
+    <div class="wrap">
+      <div><p class="eyebrow">@afrokosichki_brovaru</p><h2 style="margin-top:14px">Твій образ починається з діалогу.</h2></div>
+      <a class="btn" href="https://ig.me/m/afrokosichki_brovaru" target="_blank" rel="noopener noreferrer">Написати в Direct
+        <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="https://www.instagram.com/afrokosichki_brovaru/" target="_blank" rel="noopener noreferrer">Instagram: @afrokosichki_brovaru ↗</a>
+    <span>Афрокоси у Броварах · © <span id="yr">2026</span></span>
+  </div>
+</footer>
+
+<a class="btn btn-primary fab" href="https://ig.me/m/afrokosichki_brovaru" target="_blank" rel="noopener noreferrer">Записатися
+  <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Перегляд фото">
+  <div class="lb-bar"><span id="lbCount"></span><button class="icon-btn" type="button" id="lbClose" aria-label="Закрити">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+  <div class="lb-stage">
+    <button class="icon-btn" type="button" id="lbPrev" aria-label="Попереднє фото"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+    <figure class="lb-fig"><img id="lbImg" alt=""></figure>
+    <button class="icon-btn" type="button" id="lbNext" aria-label="Наступне фото"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+  </div>
+  <div class="lb-foot"><div class="lb-text"><strong id="lbTitle"></strong><p id="lbDesc"></p></div>
+    <a class="btn btn-primary" href="https://ig.me/m/afrokosichki_brovaru" target="_blank" rel="noopener noreferrer">Хочу так само — Direct
+      <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a></div>
+</div>
+
+<script>
+(function(){
+  var DIRECT="https://ig.me/m/afrokosichki_brovaru";
+  // Портфоліо: щоб додати роботу — покладіть фото в папку images і додайте рядок сюди.
+  var WORKS=[
+    {src:"hero.webp",w:960,h:1280,t:"Брейди медового відтінку",tag:"Брейди",cat:["kosy"],d:"Брейди вздовж голови в натуральному медовому відтінку, частина кіс розпущена, з прикрасами.",alt:"Брейди медового відтінку з прикрасами в косах"},
+    {src:"w03.webp",w:591,h:1280,t:"Смарагдові дреди",tag:"Дреди",cat:["dredy","color"],d:"Темно-зелені дреди у високому хвості та тонкі блакитні косички біля обличчя.",alt:"Темно-зелені дреди з блакитними косичками, зібрані у високий хвіст"},
+    {src:"w07.webp",w:960,h:1280,t:"Мама й донька",tag:"Для двох",cat:["kids","color","kosy"],d:"Мамі — білі брейди з червоними кінчиками, доньці — рожеві коси з помаранчевими акцентами.",alt:"Мама з білими брейдами з червоними кінчиками та донька з рожевими косами"},
+    {src:"w04.webp",w:960,h:1280,t:"Червоно-білі брейди",tag:"Дитячі",cat:["kids","kosy","color"],d:"Дитячі брейди з червоним і білим канекалоном та металевими кільцями-прикрасами.",alt:"Дівчинка з брейдами з червоним і білим канекалоном та кільцями"},
+    {src:"w08.webp",w:720,h:1280,t:"Блакитні дреди",tag:"Дреди",cat:["dredy","color"],d:"Довгі дреди в блакитних тонах з жовтими та рожевими пасмами.",alt:"Довгі блакитні дреди з жовтими та рожевими пасмами"},
+    {src:"w05.webp",w:960,h:1280,t:"Брейди у хвіст з локонами",tag:"Брейди",cat:["kosy"],d:"Світлі брейди від лоба до маківки, що переходять у високий хвіст з хвилями.",alt:"Світлі брейди, зібрані у високий хвіст з хвилястими пасмами"},
+    {src:"w02.webp",w:960,h:1280,t:"Пастельна веселка",tag:"Дитячі",cat:["kids","color","kosy"],d:"Тонкі коси в пастельних відтінках: рожевий, бузковий, м’ятний і веселкові пасма.",alt:"Дівчинка з пастельними різнокольоровими косами на гойдалці"},
+    {src:"w10.webp",w:960,h:1280,t:"Брейди зелений + бордо",tag:"Брейди",cat:["kosy","color"],d:"Брейди, зібрані у високий хвіст, із зеленими та бордовими пасмами.",alt:"Брейди з зеленими та бордовими пасмами, зібрані у високий хвіст"},
+    {src:"w06.webp",w:768,h:1024,t:"Рожевий авторський комплект",tag:"Коси",cat:["kosy","color"],d:"Довгий комплект кіс у рожевих відтінках з текстурними пасмами.",alt:"Клієнтка з довгими рожевими авторськими косами"},
+    {src:"w14.webp",w:768,h:1024,t:"Боксерські коси з рожевим",tag:"Дитячі",cat:["kids","kosy","color"],d:"Дві боксерські коси та тонкі рожеві косички.",alt:"Дівчинка з двома боксерськими косами та рожевими косичками"},
+    {src:"w11.webp",w:960,h:1280,t:"Рожево-помаранчеві коси",tag:"Дитячі",cat:["kids","color","kosy"],d:"Яскраві рожеві коси і помаранчеві акцентні косички біля обличчя.",alt:"Усміхнена дівчинка з рожевими косами та помаранчевими косичками"},
+    {src:"w13.webp",w:960,h:1280,t:"Довгий світлий комплект",tag:"Коси",cat:["kosy","color"],d:"Довгі коси у світлих тонах з пастельними пасмами, вид зі спини.",alt:"Довгі світлі коси з пастельними пасмами, вид зі спини"},
+    {src:"w15.webp",w:576,h:1024,t:"Брейди у високий хвіст",tag:"Брейди",cat:["kosy"],d:"Акуратні брейди, зібрані у довгий гладкий хвіст платинового відтінку.",alt:"Брейди, зібрані у довгий платиновий хвіст"},
+    {src:"w16.webp",w:829,h:1280,t:"Сріблясті хвилі",tag:"Коси",cat:["kosy","color"],d:"Плетіння біля коренів і довгі сріблясто-сірі хвилясті пасма.",alt:"Довгі сріблясто-сірі хвилясті пасма з плетінням біля коренів"},
+    {src:"w12.webp",w:768,h:1024,t:"Брейди з локонами",tag:"Брейди",cat:["kosy"],d:"Світлі брейди у хвіст з об’ємними локонами на платиновому волоссі.",alt:"Світлі брейди у хвіст з об’ємними локонами"}
+  ];
+  var KIT_NAMES=["Рожева пудра з локонами", "Чорний омбре з білими локонами", "Карамель", "Чорний + бузок з локонами", "Пастельний мікс", "Бузкова пудра", "Синій електрик", "Чорний + червоний", "Чорно-білий гофре", "Мокко-блонд з локонами", "Крижаний блакитний омбре", "Попелястий блонд з локонами", "Шоколад", "Яскраво-рожевий з локонами", "Смарагдовий з локонами", "Вогняний омбре", "Рожевий + платина з локонами", "Русявий з вишневими пасмами", "Шоколад-блонд омбре", "Чорний з неоновими пасмами", "Бірюза + рожевий", "Малиновий + бірюза", "Каштан з локонами", "Сливовий", "Кораловий з кучерями", "Графіт з локонами", "Гіркий шоколад з локонами", "Блонд + червоний", "Пастельна веселка", "Срібло", "Олива → жовтий омбре", "Мідний омбре", "Хакі з помаранчевими пасмами", "Фіолетовий + беж", "Вогняний мікс", "Платина", "Персиковий блонд з локонами", "Блакитні дреди", "Чорний + блакитний", "Лісовий омбре", "Червоний з кучерями", "Яскраво-помаранчевий", "Лавандовий графіт з локонами", "Неонова веселка", "Червоний + жовтий", "Русявий омбре", "Дреди помаранч + олива", "Лавандовий"];
+  var KIT_DREADS=[38,47];
+  var KITS=KIT_NAMES.map(function(n,i){var id=("0"+(i+1)).slice(-2),dr=KIT_DREADS.indexOf(i+1)>-1;
+    return {src:"kits/k"+id+".webp",thumb:"kits/k"+id+"_t.webp",w:591,h:1280,t:n,tag:dr?"Дреди":"Комплект",kit:true,cat:["kits"],
+      d:(dr?"Готовий комплект дредів. ":"Авторський комплект кіс. ")+"Колір, довжину й кількість пасом можна повторити або змінити під вас.",
+      alt:(dr?"Комплект дредів: ":"Комплект кіс: ")+n};});
+  var SERVICES=[
+    ["Авторські комплекти кіс","Коси різної довжини, кольорів і текстур. Комплект важить 160–300 г."],
+    ["Брейди","Акуратне плетіння вздовж голови — розпущені, у хвіст чи пучок."],
+    ["Боксерські коси","Дві або кілька щільних кіс з канекалоном для об’єму й довжини."],
+    ["«Сфінкс»","Ефектна техніка плетіння — покажу приклади й підберу варіант під вас."],
+    ["Дреди","Різні види дредів: однотонні, кольорові, з вплетеними пасмами."],
+    ["Точкове плетіння","Кілька акцентних кісок на своєму волоссі, без повного комплекту."],
+    ["Дитяче плетіння","Яскраві й легкі зачіски для дівчат, у яких зручно гратися і ходити до школи."],
+    ["Канекалон і біоволосся","Підберу матеріал і відтінки під ваше волосся та бажаний образ."]
+  ];
+  var arrow='<svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>';
+  function esc(s){return s.replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+
+  document.getElementById("svc").innerHTML=SERVICES.map(function(s){
+    return '<div class="svc-row"><h3>'+esc(s[0])+'</h3><p>'+esc(s[1])+'</p><a href="'+DIRECT+'" target="_blank" rel="noopener noreferrer" aria-label="Запитати про «'+esc(s[0])+'» в Direct">'+arrow+'</a></div>';
+  }).join("");
+
+  var grid=document.getElementById("grid"), visible=[], cur=0;
+  function render(f){
+    var isKits=f==="kits";
+    visible=isKits?KITS:WORKS.filter(function(w){return f==="all"||w.cat.indexOf(f)>-1});
+    grid.className=isKits?"grid kits":"grid";
+    document.getElementById("kitsNote").hidden=!isKits;
+    grid.innerHTML=visible.map(function(w,i){
+      var src="/images/"+(w.thumb||w.src);
+      return '<button type="button" class="tile" data-i="'+i+'" aria-label="Відкрити фото: '+esc(w.t)+'"><figure style="margin:0"><img src="'+src+'" width="'+w.w+'" height="'+w.h+'" alt="'+esc(w.alt)+'" loading="lazy" decoding="async">'+(w.kit?'':'<span class="pill">'+esc(w.tag)+'</span>')+'<figcaption>'+(w.kit?'<b class="num">№'+(i+1)+'</b>':'')+'<span>'+esc(w.t)+'</span></figcaption></figure></button>';
+    }).join("");
+  }
+  var chips=[].slice.call(document.querySelectorAll(".chip"));
+  chips.forEach(function(c){
+    var f=c.dataset.f;
+    c.querySelector("small").textContent=f==="kits"?KITS.length:f==="all"?WORKS.length:WORKS.filter(function(w){return w.cat.indexOf(f)>-1}).length;
+    c.addEventListener("click",function(){
+      chips.forEach(function(x){x.setAttribute("aria-pressed",x===c?"true":"false")});
+      render(f);
+    });
+  });
+  function pick(f){var c=chips.filter(function(x){return x.dataset.f===f})[0];if(c)c.click()}
+  [].slice.call(document.querySelectorAll('a[href="#komplekty"]')).forEach(function(a){
+    a.addEventListener("click",function(e){e.preventDefault();pick("kits");document.getElementById("works").scrollIntoView({behavior:"smooth"})});
+  });
+  render(location.hash==="#komplekty"?"kits":"all");
+  if(location.hash==="#komplekty"){chips.forEach(function(x){x.setAttribute("aria-pressed",x.dataset.f==="kits"?"true":"false")});}
+
+  var lb=document.getElementById("lb"), img=document.getElementById("lbImg"), lastFocus=null;
+  function show(i){
+    cur=(i+visible.length)%visible.length; var w=visible[cur];
+    img.src="/images/"+w.src; img.alt=w.alt;
+    document.getElementById("lbTitle").textContent=(w.kit?"№"+(cur+1)+" · ":"")+w.t;document.getElementById("lbDesc").textContent=w.d;
+    document.getElementById("lbCount").textContent=(cur+1)+" / "+visible.length;
+    var nx=visible[(cur+1)%visible.length];(new Image()).src="/images/"+nx.src;
+  }
+  function open(i){lastFocus=document.activeElement;show(i);lb.hidden=false;document.body.style.overflow="hidden";document.getElementById("lbClose").focus()}
+  function close(){lb.hidden=true;document.body.style.overflow="";if(lastFocus)lastFocus.focus()}
+  grid.addEventListener("click",function(e){var t=e.target.closest(".tile");if(t)open(+t.dataset.i)});
+  document.getElementById("lbClose").onclick=close;
+  document.getElementById("lbPrev").onclick=function(){show(cur-1)};
+  document.getElementById("lbNext").onclick=function(){show(cur+1)};
+  lb.addEventListener("click",function(e){if(e.target===lb||e.target.classList.contains("lb-fig"))close()});
+  document.addEventListener("keydown",function(e){
+    if(lb.hidden)return;
+    if(e.key==="Escape")close(); else if(e.key==="ArrowRight")show(cur+1); else if(e.key==="ArrowLeft")show(cur-1);
+  });
+  var sx=null;
+  lb.addEventListener("touchstart",function(e){sx=e.touches[0].clientX},{passive:true});
+  lb.addEventListener("touchend",function(e){if(sx===null)return;var dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>50)show(cur+(dx<0?1:-1));sx=null});
+  document.getElementById("yr").textContent=new Date().getFullYear();
+})();
+</script>
+
+</body>
 </html>
